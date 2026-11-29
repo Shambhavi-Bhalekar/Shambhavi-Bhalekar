@@ -14,6 +14,7 @@ import os
 import random
 import sys
 import urllib.request
+import urllib.error
 from datetime import datetime, timezone
 from zoneinfo import ZoneInfo
 
@@ -34,44 +35,88 @@ CHIPS_ROW2 = ["SonarQube", "Supabase", "MERN Stack", "Kubernetes", "TypeScript"]
 
 # ----------------------------------------------------------------- data
 def fetch_today(now):
-    """Contributions made today (since local midnight) via GitHub GraphQL."""
+    """Fetch today's count from the daily squares in GitHub's contribution graph.
+
+    The date boundary is midnight in BANNER_TZ, not the last 24 hours.
+    """
+    if not USER:
+        raise RuntimeError("GH_USER is not set. Set it to your GitHub username.")
+    if not TOKEN:
+        raise RuntimeError("Neither GH_PAT nor GITHUB_TOKEN is set.")
+
+    # Start of today in the configured timezone. Convert both boundaries to UTC
+    # for GitHub's GraphQL DateTime arguments.
     start = now.replace(hour=0, minute=0, second=0, microsecond=0)
     fmt = "%Y-%m-%dT%H:%M:%SZ"
     query = """
-    query($login:String!,$from:DateTime!,$to:DateTime!){
-      user(login:$login){
-        contributionsCollection(from:$from,to:$to){
-          totalCommitContributions
-          totalIssueContributions
-          totalPullRequestContributions
-          totalPullRequestReviewContributions
-          totalRepositoryContributions
-          restrictedContributionsCount
+    query($login: String!, $from: DateTime!, $to: DateTime!) {
+      user(login: $login) {
+        contributionsCollection(from: $from, to: $to) {
+          contributionCalendar {
+            weeks {
+              contributionDays {
+                date
+                contributionCount
+              }
+            }
+          }
         }
       }
-    }"""
-    body = json.dumps({"query": query, "variables": {
-        "login": USER,
-        "from": start.astimezone(timezone.utc).strftime(fmt),
-        "to": now.astimezone(timezone.utc).strftime(fmt),
-    }}).encode()
+    }
+    """
+
+    body = json.dumps({
+        "query": query,
+        "variables": {
+            "login": USER,
+            "from": start.astimezone(timezone.utc).strftime(fmt),
+            "to": now.astimezone(timezone.utc).strftime(fmt),
+        },
+    }).encode("utf-8")
+
     req = urllib.request.Request(
-        "https://api.github.com/graphql", data=body,
-        headers={"Authorization": f"bearer {TOKEN}", "Content-Type": "application/json",
-                 "User-Agent": "profile-banner"})
-    with urllib.request.urlopen(req, timeout=30) as r:
-        data = json.load(r)
-    if data.get("errors") or not data.get("data", {}).get("user"):
-        raise RuntimeError(f"GitHub API error: {data.get('errors') or 'user not found'}")
-    contributions = data["data"]["user"]["contributionsCollection"]
-    return (
-    contributions["totalCommitContributions"]
-    + contributions["totalIssueContributions"]
-    + contributions["totalPullRequestContributions"]
-    + contributions["totalPullRequestReviewContributions"]
-    + contributions["totalRepositoryContributions"]
-    + contributions["restrictedContributionsCount"]
+        "https://api.github.com/graphql",
+        data=body,
+        headers={
+            "Authorization": f"Bearer {TOKEN}",
+            "Content-Type": "application/json",
+            "User-Agent": "profile-banner",
+        },
     )
+
+    try:
+        with urllib.request.urlopen(req, timeout=30) as response:
+            data = json.load(response)
+    except urllib.error.HTTPError as exc:
+        details = exc.read().decode("utf-8", errors="replace")
+        raise RuntimeError(
+            f"GitHub API returned HTTP {exc.code}: {details}"
+        ) from exc
+    except urllib.error.URLError as exc:
+        raise RuntimeError(f"Could not reach GitHub API: {exc.reason}") from exc
+
+    if data.get("errors"):
+        raise RuntimeError(f"GitHub GraphQL error: {data['errors']}")
+
+    user_data = data.get("data", {}).get("user")
+    if not user_data:
+        raise RuntimeError(
+            f"GitHub user {USER!r} was not found or is not accessible."
+        )
+
+    weeks = user_data["contributionsCollection"]["contributionCalendar"]["weeks"]
+    today = now.date().isoformat()
+
+    for week in weeks:
+        for day in week["contributionDays"]:
+            if day["date"] == today:
+                count = day["contributionCount"]
+                print(f"GitHub contribution graph: {today} = {count}")
+                return count
+
+    # If GitHub returns no day for the requested date, treat it as zero.
+    print(f"GitHub contribution graph: no entry for {today}; using 0")
+    return 0
 
 
 def phase_for(hour):
