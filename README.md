@@ -5,9 +5,9 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/YOUR_USERNAME?tab=overview">See my contributions on GitHub</a>
+  <a href="https://github.com/Shambhavi-Bhalekar?tab=overview">See my contributions on GitHub</a>
 </p>
 
 <p align="center">
-  <img src="https://ghchart.rshah.org/YOUR_USERNAME" alt="Shambhavi's GitHub contribution graph" width="100%">
+  <img src="https://ghchart.rshah.org/Shambhavi-Bhalekar" alt="Shambhavi's GitHub contribution graph" width="100%">
 </p>
