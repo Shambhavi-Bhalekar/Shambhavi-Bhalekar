@@ -2,11 +2,8 @@
 """
 Generates profile-banner.svg for Shambhavi's GitHub profile README.
 
-What changes the picture:
-  * time of day (in BANNER_TZ)  -> moon / rising sun / high sun / setting sun + sky colours
+  * time of day (in BANNER_TZ)   -> moon / rising sun / high sun / setting sun + sky colours
   * today's GitHub contributions -> sleepy sloth (0), working sloth (1..TIRED_AT-1), exhausted sloth (>= TIRED_AT)
-
-Run by .github/workflows/update-banner.yml every 30 minutes. No third-party packages needed.
 
 Local test (no token needed):
   MOCK_COUNT=3 MOCK_HOUR=14 python3 scripts/generate_banner.py
@@ -154,7 +151,6 @@ def sun_svg(P):
     base, delta = P["sun_y"]
     rays = "".join(
         f'<line x1="{(r + 9):.0f}" y1="0" x2="{(r + 24):.0f}" y2="0" transform="rotate({a})"/>' for a in range(0, 360, 30))
-    # static position is in the transform, so it is right even where animation is not played
     return f'''<g transform="translate({SUN_X} {base})">
 <animateTransform attributeName="transform" type="translate" additive="sum" values="0 0;0 {delta};0 0" dur="12s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.5;1" keySplines=".4 0 .6 1;.4 0 .6 1"/>
 <circle r="{r * 1.9:.0f}" fill="{outer}" opacity=".22"><animate attributeName="opacity" values=".16;.3;.16" dur="5s" repeatCount="indefinite"/></circle>
@@ -188,7 +184,6 @@ def sloth(mood):
     g = [f'<g transform="translate(800 205)"><g>'
          f'<animateTransform attributeName="transform" type="rotate" values="{-amp} 0 0;{amp} 0 0;{-amp} 0 0" '
          f'dur="{dur}s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.5;1" keySplines=".4 0 .6 1;.4 0 .6 1"/>']
-    # body + legs
     breathe = {"sleepy": ("34;37;34", "5s"), "working": ("34;35;34", "3s"), "tired": ("34;36;34", "2s")}[mood]
     g.append(f'<ellipse cx="0" cy="-30" rx="30" ry="34" fill="{fur}"><animate attributeName="ry" values="{breathe[0]}" dur="{breathe[1]}" repeatCount="indefinite"/></ellipse>')
     g.append(f'<ellipse cx="0" cy="-26" rx="19" ry="24" fill="{belly}"/>')
@@ -198,7 +193,6 @@ def sloth(mood):
         for k in (-3, 0, 3):
             g.append(f'<line x1="{sx * 20 + k}" y1="15" x2="{sx * 20 + k}" y2="21" stroke="#e8dcc8" stroke-width="1.6" stroke-linecap="round"/>')
 
-    # props and arms per mood
     if mood == "sleepy":
         for sx in (-1, 1):
             g.append(f'<path d="M{sx * 24} -44 C{sx * 32} -24 {sx * 12} -14 0 -20" stroke="{fur_d}" stroke-width="9" stroke-linecap="round" fill="none"/>')
@@ -217,7 +211,6 @@ def sloth(mood):
                 g.append(f'<path d="M{sx * 24} -44 C{sx * 36} -30 {sx * 28} -16 {sx * 14} -10" stroke="{fur_d}" stroke-width="9" stroke-linecap="round" fill="none"/>')
                 g.append(f'<circle cx="{sx * 14}" cy="-10" r="5.5" fill="{fur_d}"><animate attributeName="cy" values="-10;-14;-10" dur=".5s" begin="{d}s" repeatCount="indefinite"/></circle>')
         else:
-            # limp left arm, right hand holds a coffee mug
             g.append(f'<path d="M-24 -44 C-38 -30 -38 -14 -34 -2" stroke="{fur_d}" stroke-width="9" stroke-linecap="round" fill="none"/>')
             g.append(f'<path d="M24 -44 C36 -46 38 -40 36 -34" stroke="{fur_d}" stroke-width="9" stroke-linecap="round" fill="none"/>')
             g.append('<rect x="34" y="-48" width="16" height="16" rx="3" fill="#f5f3ff"/>')
@@ -228,7 +221,6 @@ def sloth(mood):
                 g.append(f'<path d="M{dx} -52 q-4 -6 0 -11 q4 -5 0 -10" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" opacity="0">'
                          f'<animate attributeName="opacity" values="0;.7;0" dur="2.4s" begin="{i * .8}s" repeatCount="indefinite"/></path>')
 
-    # head
     tilt = {"sleepy": "rotate(9 0 -48)", "working": "rotate(0 0 -48)", "tired": "rotate(-12 0 -48)"}[mood]
     g.append(f'<g transform="{tilt}">')
     g.append(f'<circle cx="0" cy="-66" r="23" fill="{face}"/>')
@@ -254,7 +246,6 @@ def sloth(mood):
     g.append(mouth)
     g.append('</g>')
 
-    # mood extras
     if mood == "sleepy":
         for i, (ch, fs) in enumerate((("z", 13), ("Z", 17), ("Z", 21))):
             g.append(f'<text x="22" y="-86" font-family="{FONT}" font-weight="700" font-size="{fs}" fill="#fff" opacity="0">{ch}'
