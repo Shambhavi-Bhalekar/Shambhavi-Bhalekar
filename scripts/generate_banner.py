@@ -63,7 +63,15 @@ def fetch_today(now):
         data = json.load(r)
     if data.get("errors") or not data.get("data", {}).get("user"):
         raise RuntimeError(f"GitHub API error: {data.get('errors') or 'user not found'}")
-    return sum(data["data"]["user"]["contributionsCollection"].values())
+    contributions = data["data"]["user"]["contributionsCollection"]
+    return (
+    contributions["totalCommitContributions"]
+    + contributions["totalIssueContributions"]
+    + contributions["totalPullRequestContributions"]
+    + contributions["totalPullRequestReviewContributions"]
+    + contributions["totalRepositoryContributions"]
+    + contributions["restrictedContributionsCount"]
+    )
 
 
 def phase_for(hour):
