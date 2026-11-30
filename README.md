@@ -4,10 +4,17 @@
   </a>
 </p>
 
-<p align="center">
-  <a href="https://github.com/Shambhavi-Bhalekar?tab=overview">See my contributions on GitHub</a>
-</p>
+<picture>
+  <source
+    media="(prefers-color-scheme: dark)"
+    srcset="https://raw.githubusercontent.com/Shambhavi-Bhalekar/Shambhavi-Bhalekar/output/bomberman-contribution-graph-dark.svg">
 
-<p align="center">
-  <img src="https://ghchart.rshah.org/Shambhavi-Bhalekar" alt="Shambhavi's GitHub contribution graph" width="100%">
-</p>
+  <source
+    media="(prefers-color-scheme: light)"
+    srcset="https://raw.githubusercontent.com/Shambhavi-Bhalekar/Shambhavi-Bhalekar/output/bomberman-contribution-graph.svg">
+
+  <img
+    alt="Bomberman Contribution Graph"
+    src="https://raw.githubusercontent.com/Shambhavi-Bhalekar/Shambhavi-Bhalekar/output/bomberman-contribution-graph.svg">
+</picture>
+
