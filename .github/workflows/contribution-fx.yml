@@ -19,8 +19,8 @@ jobs:
         with:
           github_user_name: ${{ github.repository_owner }}
           outputs: |
-            dist/contribution-fx.svg?theme=ripple&palette=purple&speed=0.75
-            dist/contribution-fx-dark.svg?theme=ripple&palette=purple&speed=0.75&mode=dark
+            dist/contribution-fx.svg?theme=constellation&palette=purple&speed=0.75
+            dist/contribution-fx-dark.svg?theme=constellation&palette=purple&speed=0.75&mode=dark
 
       - name: Publish SVG files to output branch
         uses: crazy-max/ghaction-github-pages@v5
