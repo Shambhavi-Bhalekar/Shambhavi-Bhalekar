@@ -359,18 +359,30 @@ def build(phase, mood, count):
     o.append(tree(P))
     o.append(sloth(mood))
 
-    # rocket
-    o.append('<g><animateMotion dur="11s" repeatCount="indefinite" rotate="auto" path="M -80 250 C 150 70, 330 290, 520 140 S 780 40, 990 180"/>'
-             '<g><animateTransform attributeName="transform" type="translate" values="0 0;0 -3;0 0" dur=".5s" repeatCount="indefinite"/>'
-             '<path d="M-30 0 L-62 0" stroke="url(#flame)" stroke-width="10" stroke-linecap="round"><animate attributeName="d" values="M-30 0 L-62 0;M-30 0 L-78 0;M-30 0 L-58 0;M-30 0 L-62 0" dur=".35s" repeatCount="indefinite"/></path>'
-             '<path d="M-30 -9 L-48 -20 L-40 0 L-48 20 L-30 9Z" fill="#ff5c5c"/>'
-             '<path d="M-34 0 C-34 -14 0 -16 26 0 C0 16 -34 14 -34 0Z" fill="#f5f3ff"/>'
-             '<path d="M26 0 C14 -8 8 -11 0 -12 C14 -14 22 -8 26 0 C22 8 14 14 0 12 C8 11 14 8 26 0Z" fill="#ff5c5c"/>'
-             '<circle cx="-2" cy="0" r="6.5" fill="#7ad7f0" stroke="#1a1647" stroke-width="2"/><circle cx="-4" cy="-2" r="1.8" fill="#fff"/></g>')
-    for k in range(6):
-        o.append(f'<circle r="{3 + k % 3}" cy="{(k % 3 - 1) * 4}" fill="#ffd27a"><animate attributeName="cx" values="-40;-120" dur="1.2s" begin="-{k * .2:.1f}s" repeatCount="indefinite"/>'
-                 f'<animate attributeName="opacity" values="0.9;0" dur="1.2s" begin="-{k * .2:.1f}s" repeatCount="indefinite"/></circle>')
-    o.append('</g>')
+    # paper plane: a folded origami plane gliding along the banner's curved path
+    o.append(
+        '<g>'
+        '<animateMotion dur="13s" repeatCount="indefinite" rotate="auto" '
+        'path="M -80 250 C 150 70, 330 290, 520 140 S 780 40, 990 180"/>'
+        # Dotted trail, positioned behind the plane in its local coordinate system.
+        '<path d="M-88 0 Q-65 -5 -42 0" fill="none" stroke="#f5f3ff" '
+        'stroke-width="1.8" stroke-dasharray="3 6" stroke-linecap="round" opacity=".65"/>'
+        '<g>'
+        '<animateTransform attributeName="transform" type="translate" '
+        'values="0 0;0 -3;0 0" dur="1.8s" repeatCount="indefinite"/>'
+        '<g transform="scale(0.85)">'
+        # Main folded silhouette.
+        '<path d="M-38 -17 L46 0 L-38 17 L-18 2 Z" fill="#d9d2ff" '
+        'stroke="#8171bd" stroke-width="1.1" stroke-linejoin="round"/>'
+        # Upper wing catches the light.
+        '<path d="M-38 -17 L46 0 L-18 2 Z" fill="#ffffff"/>'
+        # Lower wing uses a muted lavender shade.
+        '<path d="M-38 17 L46 0 L-18 2 Z" fill="#b9a9e8"/>'
+        # Visible center crease.
+        '<path d="M-18 2 L46 0" fill="none" stroke="#8171bd" '
+        'stroke-width="1.2" opacity=".9"/>'
+        '</g></g></g>'
+    )
 
     # headline + typing
     o.append(f'<text x="48" y="78" font-family="{FONT}" font-size="40" font-weight="700" fill="{P["title"]}">Hi, I\'m {html.escape(NAME)}</text>')
