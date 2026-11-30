@@ -9,3 +9,5 @@
     <img alt="contribution-fx" src="https://raw.githubusercontent.com/Shambhavi-Bhalekar/Shambhavi-Bhalekar/output/contribution-fx.svg" />
   </picture>
 
+  <img src="./profile/streak.svg" alt="GitHub Streak" />
+
