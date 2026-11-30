@@ -28,7 +28,7 @@ OUT = os.environ.get("BANNER_OUT", "profile-banner.svg")
 W, H = 900, 360
 FONT = "ui-monospace,SFMono-Regular,Menlo,Consolas,monospace"
 
-PHRASES = ["I build things for the web.", "I break stuff, then fix it.", "Currently learning something new."]
+PHRASES = ["I build things for the web.", "Ideas in progress.","Code is just another creative medium.","Currently learning something new."]
 CHIPS_ROW1 = ["JavaScript", "React", "Python", "Docker", "Git"]
 CHIPS_ROW2 = ["SonarQube", "Supabase", "MERN Stack", "Kubernetes", "TypeScript"]
 
