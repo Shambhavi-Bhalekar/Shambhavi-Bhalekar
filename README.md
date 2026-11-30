@@ -45,4 +45,4 @@ More of my work is pinned below. 👇
 </p>
 
 ## 📫 Let's connect
-[LinkedIn]([https://www.linkedin.com/in/YOUR_LINKEDIN](https://www.linkedin.com/in/shambhavi-bhalekar-73597b306/)) 
+[LinkedIn]([https://www.linkedin.com/in/shambhavi-bhalekar-73597b306/]) 
