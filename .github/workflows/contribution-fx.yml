@@ -1,8 +1,9 @@
+
 name: contribution-fx
 
 on:
   schedule:
-    - cron: "0 0 * * *" # refresh daily
+    - cron: "0 0 * * *"
   workflow_dispatch:
 
 permissions:
@@ -11,15 +12,18 @@ permissions:
 jobs:
   generate:
     runs-on: ubuntu-latest
+
     steps:
-      - uses: Sur1ive/contribution-fx@v1
+      - name: Generate contribution animations
+        uses: Sur1ive/contribution-fx@v1
         with:
           github_user_name: ${{ github.repository_owner }}
           outputs: |
             dist/contribution-fx.svg?theme=ripple&palette=purple&speed=0.75
             dist/contribution-fx-dark.svg?theme=ripple&palette=purple&speed=0.75&mode=dark
 
-      - uses: crazy-max/ghaction-github-pages@v5
+      - name: Publish SVG files to output branch
+        uses: crazy-max/ghaction-github-pages@v5
         with:
           target_branch: output
           build_dir: dist
