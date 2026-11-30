@@ -43,6 +43,3 @@ More of my work is pinned below. 👇
 <p align="center">
   <a href="https://github.com/Shambhavi-Bhalekar?tab=overview">See my full contribution graph on GitHub</a>
 </p>
-
-## 📫 Let's connect
-[LinkedIn]((https://www.linkedin.com/in/shambhavi-bhalekar-73597b306/)) 
