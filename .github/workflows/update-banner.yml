@@ -2,7 +2,7 @@ name: Update profile banner
 
 on:
   schedule:
-    - cron: "*/0.4 * * * *"
+    - cron: "*/5 * * * *"
   workflow_dispatch:
   push:
     branches: [main]
