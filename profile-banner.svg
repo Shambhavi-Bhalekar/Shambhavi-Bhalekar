@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 360" width="900" height="360" role="img" aria-label="Animated banner for Shambhavi: night sky, a working sloth, 2 contributions today">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 360" width="900" height="360" role="img" aria-label="Animated banner for Shambhavi: night sky, a sleepy sloth, 0 contributions today">
 <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#090a2a"/><stop offset="0.6" stop-color="#1a1647"/><stop offset="1" stop-color="#33206b"/></linearGradient><linearGradient id="flame" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff2c9"/><stop offset="1" stop-color="#ff5c5c" stop-opacity="0"/></linearGradient>
 <clipPath id="round"><rect width="900" height="360" rx="18"/></clipPath>
 <clipPath id="c0"><rect x="48" y="100" height="48" width="0"><animate attributeName="width" calcMode="discrete" dur="15.0s" repeatCount="indefinite" keyTimes="0.0000;0.0180;0.0227;0.0274;0.0321;0.0368;0.0415;0.0462;0.0509;0.0556;0.0602;0.0649;0.0696;0.0743;0.0790;0.0837;0.0884;0.0931;0.0978;0.1025;0.1072;0.1119;0.1165;0.1212;0.1259;0.1306;0.1353;0.1400;0.2167" values="0.0;15.6;31.2;46.8;62.4;78.0;93.6;109.2;124.8;140.4;156.0;171.6;187.2;202.8;218.4;234.0;249.6;265.2;280.8;296.4;312.0;327.6;343.2;358.8;374.4;390.0;405.6;421.2;0.0"/></rect></clipPath>
@@ -84,8 +84,8 @@
 <ellipse cx="748" cy="203" rx="14" ry="7" fill="#1f5a45" transform="rotate(-25 748 203)"/>
 <ellipse cx="760" cy="213" rx="12" ry="6" fill="#1f5a45" transform="rotate(30 760 213)"/>
 <ellipse cx="840" cy="215" rx="12" ry="6" fill="#1f5a45" transform="rotate(-20 840 215)"/>
-<g transform="translate(800 205)"><g><animateTransform attributeName="transform" type="rotate" values="-1.2 0 0;1.2 0 0;-1.2 0 0" dur="4.5s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.5;1" keySplines=".4 0 .6 1;.4 0 .6 1"/>
-<ellipse cx="0" cy="-30" rx="30" ry="34" fill="#8a6a4f"><animate attributeName="ry" values="34;35;34" dur="3s" repeatCount="indefinite"/></ellipse>
+<g transform="translate(800 205)"><g><animateTransform attributeName="transform" type="rotate" values="-1.5 0 0;1.5 0 0;-1.5 0 0" dur="7s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.5;1" keySplines=".4 0 .6 1;.4 0 .6 1"/>
+<ellipse cx="0" cy="-30" rx="30" ry="34" fill="#8a6a4f"><animate attributeName="ry" values="34;37;34" dur="5s" repeatCount="indefinite"/></ellipse>
 <ellipse cx="0" cy="-26" rx="19" ry="24" fill="#b8987a"/>
 <ellipse cx="-17" cy="-3" rx="11" ry="8" fill="#6e533c"/>
 <ellipse cx="-20" cy="8" rx="7" ry="10" fill="#6e533c"/>
@@ -97,30 +97,20 @@
 <line x1="17" y1="15" x2="17" y2="21" stroke="#e8dcc8" stroke-width="1.6" stroke-linecap="round"/>
 <line x1="20" y1="15" x2="20" y2="21" stroke="#e8dcc8" stroke-width="1.6" stroke-linecap="round"/>
 <line x1="23" y1="15" x2="23" y2="21" stroke="#e8dcc8" stroke-width="1.6" stroke-linecap="round"/>
-<rect x="-26" y="-46" width="52" height="34" rx="4" fill="#2b2d42"/>
-<rect x="-22" y="-42" width="44" height="26" rx="2" fill="#1b1f33"/>
-<rect x="-18" y="-38" width="30" height="3" rx="1.5" fill="#7ad7f0"><animate attributeName="width" values="12;30;18;30" dur="2.0s" repeatCount="indefinite"/></rect>
-<rect x="-18" y="-31" width="24" height="3" rx="1.5" fill="#ffd27a"><animate attributeName="width" values="10;24;14;24" dur="2.7s" repeatCount="indefinite"/></rect>
-<rect x="-18" y="-24" width="18" height="3" rx="1.5" fill="#9be59b"><animate attributeName="width" values="7;18;11;18" dur="3.4s" repeatCount="indefinite"/></rect>
-<rect x="-32" y="-12" width="64" height="5" rx="2.5" fill="#9aa0b5"/>
-<path d="M-24 -44 C-36 -30 -28 -16 -14 -10" stroke="#6e533c" stroke-width="9" stroke-linecap="round" fill="none"/>
-<circle cx="-14" cy="-10" r="5.5" fill="#6e533c"><animate attributeName="cy" values="-10;-14;-10" dur=".5s" begin="0s" repeatCount="indefinite"/></circle>
-<path d="M24 -44 C36 -30 28 -16 14 -10" stroke="#6e533c" stroke-width="9" stroke-linecap="round" fill="none"/>
-<circle cx="14" cy="-10" r="5.5" fill="#6e533c"><animate attributeName="cy" values="-10;-14;-10" dur=".5s" begin="0.15s" repeatCount="indefinite"/></circle>
-<g transform="rotate(0 0 -48)">
+<path d="M-24 -44 C-32 -24 -12 -14 0 -20" stroke="#6e533c" stroke-width="9" stroke-linecap="round" fill="none"/>
+<path d="M24 -44 C32 -24 12 -14 0 -20" stroke="#6e533c" stroke-width="9" stroke-linecap="round" fill="none"/>
+<g transform="rotate(9 0 -48)">
 <circle cx="0" cy="-66" r="23" fill="#d2b894"/>
 <ellipse cx="-9" cy="-66" rx="7.5" ry="5" fill="#3f2d20" transform="rotate(-25 -9 -66)"/>
 <ellipse cx="9" cy="-66" rx="7.5" ry="5" fill="#3f2d20" transform="rotate(25 9 -66)"/>
-<circle cx="-9" cy="-66" r="2.6" fill="#fff"><animate attributeName="ry" values="2.6;2.6;0.3;2.6" keyTimes="0;.9;.95;1" dur="4s" repeatCount="indefinite"/></circle>
-<circle cx="-9" cy="-66" r="1.2" fill="#2a1d14"/>
-<circle cx="-9" cy="-66" r="9" fill="#9fd8ff" fill-opacity=".15" stroke="#f5f5f5" stroke-width="1.6"/>
-<circle cx="9" cy="-66" r="2.6" fill="#fff"><animate attributeName="ry" values="2.6;2.6;0.3;2.6" keyTimes="0;.9;.95;1" dur="4s" repeatCount="indefinite"/></circle>
-<circle cx="9" cy="-66" r="1.2" fill="#2a1d14"/>
-<circle cx="9" cy="-66" r="9" fill="#9fd8ff" fill-opacity=".15" stroke="#f5f5f5" stroke-width="1.6"/>
-<line x1="-1" y1="-66" x2="1" y2="-66" stroke="#f5f5f5" stroke-width="1.6"/>
+<path d="M-13 -67 Q-9 -62 -5 -67" stroke="#f3e9d6" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+<path d="M5 -67 Q9 -62 13 -67" stroke="#f3e9d6" stroke-width="1.8" fill="none" stroke-linecap="round"/>
 <ellipse cx="0" cy="-58" rx="4" ry="3" fill="#2a1d14"/>
-<path d="M-5 -51 Q0 -47 5 -51" stroke="#2a1d14" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<path d="M-4 -51 Q0 -48 4 -51" stroke="#2a1d14" stroke-width="1.6" fill="none" stroke-linecap="round"/>
 </g>
+<text x="22" y="-86" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-weight="700" font-size="13" fill="#fff" opacity="0">z<animateTransform attributeName="transform" type="translate" values="0 0;16 -30" dur="4.5s" begin="0.0s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;.95;0" dur="4.5s" begin="0.0s" repeatCount="indefinite"/></text>
+<text x="22" y="-86" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-weight="700" font-size="17" fill="#fff" opacity="0">Z<animateTransform attributeName="transform" type="translate" values="0 0;16 -30" dur="4.5s" begin="1.5s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;.95;0" dur="4.5s" begin="1.5s" repeatCount="indefinite"/></text>
+<text x="22" y="-86" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-weight="700" font-size="21" fill="#fff" opacity="0">Z<animateTransform attributeName="transform" type="translate" values="0 0;16 -30" dur="4.5s" begin="3.0s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;.95;0" dur="4.5s" begin="3.0s" repeatCount="indefinite"/></text>
 </g></g>
 <g><animateMotion dur="13s" repeatCount="indefinite" rotate="auto" path="M -80 250 C 150 70, 330 290, 520 140 S 780 40, 990 180"/><path d="M-88 0 Q-65 -5 -42 0" fill="none" stroke="#f5f3ff" stroke-width="1.8" stroke-dasharray="3 6" stroke-linecap="round" opacity=".65"/><g><animateTransform attributeName="transform" type="translate" values="0 0;0 -3;0 0" dur="1.8s" repeatCount="indefinite"/><g transform="scale(0.85)"><path d="M-38 -17 L46 0 L-38 17 L-18 2 Z" fill="#d9d2ff" stroke="#8171bd" stroke-width="1.1" stroke-linejoin="round"/><path d="M-38 -17 L46 0 L-18 2 Z" fill="#ffffff"/><path d="M-38 17 L46 0 L-18 2 Z" fill="#b9a9e8"/><path d="M-18 2 L46 0" fill="none" stroke="#8171bd" stroke-width="1.2" opacity=".9"/></g></g></g>
 <text x="48" y="78" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="40" font-weight="700" fill="#fff7e6">Hi, I'm Shambhavi</text>
@@ -139,5 +129,5 @@
 <g><rect x="261" y="198" width="112" height="28" rx="14" fill="#ffffff" fill-opacity="0.14" stroke="#fff" stroke-opacity="0.35"/><text x="317.0" y="217" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="13" fill="#fff7e6">MERN Stack</text><animateTransform attributeName="transform" type="translate" values="0 0;0 -5;0 0" dur="3s" begin="-2.8s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.5;1" keySplines=".4 0 .6 1;.4 0 .6 1"/></g>
 <g><rect x="381" y="198" width="112" height="28" rx="14" fill="#ffffff" fill-opacity="0.14" stroke="#fff" stroke-opacity="0.35"/><text x="437.0" y="217" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="13" fill="#fff7e6">Kubernetes</text><animateTransform attributeName="transform" type="translate" values="0 0;0 -5;0 0" dur="3s" begin="-3.2s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.5;1" keySplines=".4 0 .6 1;.4 0 .6 1"/></g>
 <g><rect x="501" y="198" width="112" height="28" rx="14" fill="#ffffff" fill-opacity="0.14" stroke="#fff" stroke-opacity="0.35"/><text x="557.0" y="217" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="13" fill="#fff7e6">TypeScript</text><animateTransform attributeName="transform" type="translate" values="0 0;0 -5;0 0" dur="3s" begin="-3.6s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.5;1" keySplines=".4 0 .6 1;.4 0 .6 1"/></g>
-<rect x="48" y="246" width="336" height="32" rx="16" fill="#000" fill-opacity=".38"/><text x="216" y="267" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="15" fill="#fff">Today: 2 contributions, in the zone</text>
+<rect x="48" y="246" width="301" height="32" rx="16" fill="#000" fill-opacity=".38"/><text x="198" y="267" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="15" fill="#fff">Today: 0 contributions, napping</text>
 </g></svg>
